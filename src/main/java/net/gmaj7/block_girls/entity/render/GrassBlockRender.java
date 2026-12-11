@@ -16,7 +16,7 @@ public class GrassBlockRender extends AbstractBGRender<GrassBlock> {
         super(context,
                 new BGBaseGirlModel(context.bakeLayer(BGBaseGirlModel.LAYER_LOCATION), "grass_block"),0.5F);
         this.addLayer(new GrassBlockClothingLayer(this,
-                new GrassBlockClothingModel(context.bakeLayer(GrassBlockClothingModel.LAYER_LOCATION), "grass_block"), getClothingTexture()));
+                new GrassBlockClothingModel(context.bakeLayer(GrassBlockClothingModel.GRASS_BLOCK_CLOTHING), "grass_block"), getClothingTexture()));
     }
 
     @Override

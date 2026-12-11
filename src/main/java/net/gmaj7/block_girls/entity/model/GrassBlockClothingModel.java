@@ -20,6 +20,8 @@ public class GrassBlockClothingModel extends AbstractBgClothingModel{
         MeshDefinition meshDefinition = new MeshDefinition();
         PartDefinition root = meshDefinition.getRoot();
 
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0F, -4.0F, 0.0F));
+
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(38, 63).addBox(-1.5F, -6.6259F, -1.0747F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 32).addBox(-4.0F, -4.6259F, -1.5747F, 8.0F, 11.0F, 4.0F, new CubeDeformation(-0.3F))
                 .texOffs(0, 47).addBox(-4.0F, -4.6259F, -1.5747F, 8.0F, 11.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 4.6259F, -0.4253F));
