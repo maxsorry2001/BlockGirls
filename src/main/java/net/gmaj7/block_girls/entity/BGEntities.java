@@ -39,6 +39,11 @@ public class BGEntities {
                     .sized(0.9F, 1.98F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "dirt_path_girl"))));
 
+    public static final Supplier<EntityType<DirtPath>> FLETCHING_TALE =
+            ENTITY_TYPES.register("fletching_tale_girl", () -> EntityType.Builder.<DirtPath>of(DirtPath::new, MobCategory.MISC)
+                    .sized(0.9F, 1.98F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "fletching_tale_girl"))));
+
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);}
 }

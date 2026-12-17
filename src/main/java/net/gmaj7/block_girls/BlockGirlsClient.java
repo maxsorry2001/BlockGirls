@@ -1,6 +1,7 @@
 package net.gmaj7.block_girls;
 
 import net.gmaj7.block_girls.entity.BGEntities;
+import net.gmaj7.block_girls.entity.custom.FletchingTable;
 import net.gmaj7.block_girls.entity.model.AbstractBgClothingModel;
 import net.gmaj7.block_girls.entity.model.BGBaseGirlModel;
 import net.gmaj7.block_girls.entity.model.GrassBlockClothingModel;
