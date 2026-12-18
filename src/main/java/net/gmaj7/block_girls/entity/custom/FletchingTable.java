@@ -25,7 +25,7 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
 
     private final RangedBowAttackGoal<FletchingTable> bowGoal = new RangedBowAttackGoal<>(this, 1.0, 5, 15.0F);
 
-    protected FletchingTable(EntityType<? extends PathfinderMob> type, Level level) {
+    public FletchingTable(EntityType<FletchingTable> type, Level level) {
         super(type, level);
         reassessWeaponGoal();
     }

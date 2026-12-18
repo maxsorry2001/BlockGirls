@@ -1,14 +1,10 @@
 package net.gmaj7.block_girls;
 
 import net.gmaj7.block_girls.entity.BGEntities;
-import net.gmaj7.block_girls.entity.custom.FletchingTable;
-import net.gmaj7.block_girls.entity.model.AbstractBgClothingModel;
 import net.gmaj7.block_girls.entity.model.BGBaseGirlModel;
+import net.gmaj7.block_girls.entity.model.FletchingTableClothingModel;
 import net.gmaj7.block_girls.entity.model.GrassBlockClothingModel;
-import net.gmaj7.block_girls.entity.render.DirtPathRender;
-import net.gmaj7.block_girls.entity.render.DirtRender;
-import net.gmaj7.block_girls.entity.render.FarmlandRender;
-import net.gmaj7.block_girls.entity.render.GrassBlockRender;
+import net.gmaj7.block_girls.entity.render.*;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -32,11 +28,13 @@ public class BlockGirlsClient {
         EntityRenderers.register(BGEntities.GRASS_BLOCK.get(), GrassBlockRender::new);
         EntityRenderers.register(BGEntities.DIRT_PATH.get(), DirtPathRender::new);
         EntityRenderers.register(BGEntities.FARMLAND.get(), FarmlandRender::new);
+        EntityRenderers.register(BGEntities.FLETCHING_TALE.get(), FletchingTableRender::new);
     }
 
     @SubscribeEvent
     public static void registerEntityLayers(EntityRenderersEvent.RegisterLayerDefinitions event){
         event.registerLayerDefinition(BGBaseGirlModel.LAYER_LOCATION, BGBaseGirlModel::createBodyLayer);
         event.registerLayerDefinition(GrassBlockClothingModel.GRASS_BLOCK_CLOTHING, GrassBlockClothingModel::createLayer);
+        event.registerLayerDefinition(FletchingTableClothingModel.FLETCHING_TABLE_CLOTHING, FletchingTableClothingModel::createLayer);
     }
 }

@@ -1,10 +1,7 @@
 package net.gmaj7.block_girls.entity;
 
 import net.gmaj7.block_girls.BlockGirls;
-import net.gmaj7.block_girls.entity.custom.Dirt;
-import net.gmaj7.block_girls.entity.custom.DirtPath;
-import net.gmaj7.block_girls.entity.custom.Farmland;
-import net.gmaj7.block_girls.entity.custom.GrassBlock;
+import net.gmaj7.block_girls.entity.custom.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -39,8 +36,8 @@ public class BGEntities {
                     .sized(0.9F, 1.98F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "dirt_path_girl"))));
 
-    public static final Supplier<EntityType<DirtPath>> FLETCHING_TALE =
-            ENTITY_TYPES.register("fletching_tale_girl", () -> EntityType.Builder.<DirtPath>of(DirtPath::new, MobCategory.MISC)
+    public static final Supplier<EntityType<FletchingTable>> FLETCHING_TALE =
+            ENTITY_TYPES.register("fletching_tale_girl", () -> EntityType.Builder.<FletchingTable>of(FletchingTable::new, MobCategory.MISC)
                     .sized(0.9F, 1.98F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "fletching_tale_girl"))));
 

@@ -2,10 +2,7 @@ package net.gmaj7.block_girls;
 
 import com.mojang.logging.LogUtils;
 import net.gmaj7.block_girls.entity.BGEntities;
-import net.gmaj7.block_girls.entity.custom.Dirt;
-import net.gmaj7.block_girls.entity.custom.DirtPath;
-import net.gmaj7.block_girls.entity.custom.Farmland;
-import net.gmaj7.block_girls.entity.custom.GrassBlock;
+import net.gmaj7.block_girls.entity.custom.*;
 import net.gmaj7.block_girls.item.BGItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -71,6 +68,7 @@ public class BlockGirls {
             event.put(BGEntities.GRASS_BLOCK.get(), GrassBlock.createAttributes().build());
             event.put(BGEntities.DIRT_PATH.get(), DirtPath.createAttributes().build());
             event.put(BGEntities.FARMLAND.get(), Farmland.createAttributes().build());
+            event.put(BGEntities.FLETCHING_TALE.get(), FletchingTable.createAttributes().build());
         }
     }
 }
