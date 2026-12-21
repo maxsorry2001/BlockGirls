@@ -25,6 +25,7 @@ public class DataGenerators {
 
         dataGenerator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
                 List.of(new LootTableProvider.SubProviderEntry(InteractGiftLoot::new, LootContextParamSets.GIFT)), lookupProvider));
+        dataGenerator.addProvider(true, new Block2GirlProvider(packOutput, lookupProvider));
     }
 }
 

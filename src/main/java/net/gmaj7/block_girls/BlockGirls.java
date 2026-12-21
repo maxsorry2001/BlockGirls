@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import net.gmaj7.block_girls.entity.BGEntities;
 import net.gmaj7.block_girls.entity.custom.*;
 import net.gmaj7.block_girls.item.BGItems;
+import net.gmaj7.block_girls.item.BGTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -37,6 +38,7 @@ public class BlockGirls {
         NeoForge.EVENT_BUS.register(this);
         BGItems.ITEM.register(modEventBus);
         BGEntities.register(modEventBus);
+        BGTabs.MOE_CREATIVE_TABS.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

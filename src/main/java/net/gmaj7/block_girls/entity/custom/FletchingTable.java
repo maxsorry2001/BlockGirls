@@ -9,6 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
@@ -23,11 +24,8 @@ import org.jspecify.annotations.Nullable;
 
 public class FletchingTable extends AbstractFightableBlockGirl implements RangedAttackMob {
 
-    private final RangedBowAttackGoal<FletchingTable> bowGoal = new RangedBowAttackGoal<>(this, 1.0, 5, 15.0F);
-
     public FletchingTable(EntityType<FletchingTable> type, Level level) {
         super(type, level);
-        reassessWeaponGoal();
     }
 
     public FletchingTable(Level level, LivingEntity master){
@@ -50,40 +48,26 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
     @Override
     protected void registerGoals() {
         super.registerGoals();
-    }
-
-    public void reassessWeaponGoal() {
-        if (this.level() != null && !this.level().isClientSide()) {
-            this.goalSelector.removeGoal(this.bowGoal);
-            ItemStack itemstack = this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, item -> item instanceof net.minecraft.world.item.BowItem));
-            if (!(itemstack.getItem() instanceof net.minecraft.world.item.BowItem)) {
-                this.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOW));
-            }
-            this.goalSelector.addGoal(4, this.bowGoal);
-        }
+        this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.0, 20, 12F));
     }
 
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
-        ItemStack bowItem = this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, item -> item instanceof net.minecraft.world.item.BowItem));
-        ItemStack projectile = this.getProjectile(bowItem);
-        AbstractArrow arrow = this.getArrow(power, bowItem);
-        if (bowItem.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem weaponItem)
-            arrow = weaponItem.customArrow(arrow, projectile, bowItem);
+        AbstractArrow arrow = this.getArrow();
         double xd = target.getX() - this.getX();
         double yd = target.getY(0.3333333333333333) - arrow.getY();
         double zd = target.getZ() - this.getZ();
         double distanceToTarget = Math.sqrt(xd * xd + zd * zd);
         if (this.level() instanceof ServerLevel serverLevel) {
             Projectile.spawnProjectileUsingShoot(
-                    arrow, serverLevel, projectile, xd, yd + distanceToTarget * 0.2F, zd, 1.6F, 14 - serverLevel.getDifficulty().getId() * 4
+                    arrow, serverLevel, new ItemStack(Items.ARROW), xd, yd + distanceToTarget * 0.2F, zd, 1.6F, 0
             );
         }
 
         this.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
     }
 
-    protected AbstractArrow getArrow(float power, @Nullable ItemStack firingWeapon) {
-        return new Arrow(level(), this, new ItemStack(Items.ARROW), firingWeapon);
+    protected AbstractArrow getArrow() {
+        return new Arrow(level(), this, new ItemStack(Items.ARROW), null);
     }
 }

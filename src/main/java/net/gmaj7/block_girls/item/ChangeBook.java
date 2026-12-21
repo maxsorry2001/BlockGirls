@@ -2,7 +2,9 @@ package net.gmaj7.block_girls.item;
 
 import net.gmaj7.block_girls.entity.BGEntities;
 import net.gmaj7.block_girls.entity.custom.AbstractBlockGirl;
+import net.gmaj7.block_girls.init.Block2GirlDataLoader;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -17,14 +19,16 @@ public class ChangeBook extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        EntityType<? extends AbstractBlockGirl> type = BGEntities.FLETCHING_TALE.get();
-        AbstractBlockGirl entity = type.create(context.getLevel(), EntitySpawnReason.EVENT);
-        if (entity != null) {
-            entity.setOwner(context.getPlayer());
-            BlockPos pos = context.getClickedPos();
-            entity.teleportTo(pos.getX(), pos.getY() + 1, pos.getZ());
-            context.getLevel().addFreshEntity(entity);
-        }
-        return super.useOn(context);
+        if(context.getLevel().isClientSide()) return super.useOn(context);
+        var type = EntityType.byString(Block2GirlDataLoader.getBlock2girl().get(context.getLevel().getBlockState(context.getClickedPos()).getBlock().toString()));
+        if(type.isEmpty()) return super.useOn(context);
+        Entity entity = type.get().create(context.getLevel(), EntitySpawnReason.EVENT);
+        if(!(entity instanceof AbstractBlockGirl abstractBlockGirl)) return super.useOn(context);
+        BlockPos pos = context.getClickedPos();
+        context.getLevel().destroyBlock(pos, false);
+        abstractBlockGirl.teleportTo(pos.getX(), pos.getY(), pos.getZ());
+        abstractBlockGirl.setOwner(context.getPlayer());
+        context.getLevel().addFreshEntity(abstractBlockGirl);
+        return InteractionResult.CONSUME;
     }
 }
