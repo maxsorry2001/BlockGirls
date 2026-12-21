@@ -80,7 +80,7 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
             );
         }
 
-        this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+        this.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
     }
 
     protected AbstractArrow getArrow(float power, @Nullable ItemStack firingWeapon) {

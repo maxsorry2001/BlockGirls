@@ -42,5 +42,6 @@ public class BGEntities {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "fletching_tale_girl"))));
 
     public static void register(IEventBus eventBus){
-        ENTITY_TYPES.register(eventBus);}
+        ENTITY_TYPES.register(eventBus);
+    }
 }
