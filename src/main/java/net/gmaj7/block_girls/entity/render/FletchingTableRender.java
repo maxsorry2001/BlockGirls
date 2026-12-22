@@ -3,10 +3,7 @@ package net.gmaj7.block_girls.entity.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.gmaj7.block_girls.BlockGirls;
 import net.gmaj7.block_girls.entity.custom.FletchingTable;
-import net.gmaj7.block_girls.entity.model.BGBaseGirlModel;
 import net.gmaj7.block_girls.entity.model.FletchingTableClothingModel;
-import net.gmaj7.block_girls.entity.render.layer.FletchingTableClothingLayer;
-import net.gmaj7.block_girls.entity.renderState.BGRenderState;
 import net.gmaj7.block_girls.entity.renderState.FletchintTableRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -18,9 +15,7 @@ public class FletchingTableRender extends AbstractBGRender<FletchingTable, Fletc
 
     public FletchingTableRender(EntityRendererProvider.Context context) {
         super(context,
-                new BGBaseGirlModel(context.bakeLayer(BGBaseGirlModel.LAYER_LOCATION), "fletching_table"), 0.5F);
-        this.addLayer(new FletchingTableClothingLayer(this,
-                new FletchingTableClothingModel(context.bakeLayer(FletchingTableClothingModel.FLETCHING_TABLE_CLOTHING), "fletching_table"), getClothingTexture()));
+                new FletchingTableClothingModel(context.bakeLayer(FletchingTableClothingModel.FLETCHING_TABLE_CLOTHING)), 0.5F);
     }
 
     @Override
@@ -41,11 +36,6 @@ public class FletchingTableRender extends AbstractBGRender<FletchingTable, Fletc
 
     @Override
     public Identifier getTextureLocation(FletchintTableRenderState state) {
-        return TEX_LOCATION;
-    }
-
-    @Override
-    protected Identifier getClothingTexture() {
         return TEX_LOCATION;
     }
 }

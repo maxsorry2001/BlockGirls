@@ -8,12 +8,11 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.monster.Witch;
 
 public abstract class AbstractBGRender<T extends AbstractBlockGirl, S extends BGRenderState> extends MobRenderer<T, S, BGBaseGirlModel<S>> {
 
-    public AbstractBGRender(EntityRendererProvider.Context context, BGBaseGirlModel model, float shadow){
+    public AbstractBGRender(EntityRendererProvider.Context context, BGBaseGirlModel<S> model, float shadow){
         super(context, model, shadow);
     }
 
@@ -32,10 +31,5 @@ public abstract class AbstractBGRender<T extends AbstractBlockGirl, S extends BG
         super.extractRenderState(entity, state, partialTicks);
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
         state.uniqueAnimationState.copyFrom(entity.uniqueAnimationState);
-    }
-
-
-    protected Identifier getClothingTexture() {
-        return null;
     }
 }

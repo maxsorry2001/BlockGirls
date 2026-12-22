@@ -7,7 +7,6 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Block2GirlDataLoader extends SimpleJsonResourceReloadListener {

@@ -4,7 +4,6 @@ package net.gmaj7.block_girls.entity.model;// Made with Blockbench 5.2.1
 
 
 import net.gmaj7.block_girls.BlockGirls;
-import net.gmaj7.block_girls.entity.renderState.BGRenderState;
 import net.gmaj7.block_girls.entity.renderState.FletchintTableRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.Model;
@@ -24,51 +23,17 @@ public class FletchingTableClothingModel extends AbstractBgClothingModel<Fletchi
 
 	private final ModelPart add;
 
-	public FletchingTableClothingModel(ModelPart root, String uniqueSpace) {
-		super(root, uniqueSpace);
+	public FletchingTableClothingModel(ModelPart root) {
+		super(root, "fletching_table");
 		this.add = root.getChild("add");
 		this.attack_1 = ATTACK_1.get().bake(root);
 	}
 
-	public static LayerDefinition createLayer() {
-		MeshDefinition meshdefinition = new MeshDefinition();
+	public static LayerDefinition createBodyLayer() {
+		MeshDefinition meshdefinition = getDefaultDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0F, -4.0F, 0.0F));
-
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, 4.6259F, -0.4253F));
-
-		PartDefinition cape_r1 = body.addOrReplaceChild("cape_r1", CubeListBuilder.create().texOffs(0, 62).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 10.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -1.0F, 4.0F, 0.2618F, 0.0F, 0.0F));
-
-		PartDefinition breast_r1 = body.addOrReplaceChild("breast_r1", CubeListBuilder.create(), PartPose.offsetAndRotation(-1.0F, 0.3741F, -0.5747F, 1.0472F, 0.0F, 0.0F));
-
-		PartDefinition arms = partdefinition.addOrReplaceChild("arms", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition right_arm = arms.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0F, 0.0F, 0.0F));
-
-		PartDefinition right_down = right_arm.addOrReplaceChild("right_down", CubeListBuilder.create(), PartPose.offset(0.0F, 6.0F, 0.0F));
-
-		PartDefinition right_up = right_arm.addOrReplaceChild("right_up", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition left_arm = arms.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0F, 0.0F, 0.0F));
-
-		PartDefinition left_up = left_arm.addOrReplaceChild("left_up", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition left_down = left_arm.addOrReplaceChild("left_down", CubeListBuilder.create(), PartPose.offset(0.0F, 6.0F, 0.0F));
-
-		PartDefinition legs = partdefinition.addOrReplaceChild("legs", CubeListBuilder.create(), PartPose.offset(0.0F, 11.0F, 0.0F));
-
-		PartDefinition left_leg = legs.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(-2.0F, 0.0F, 0.0F));
-
-		PartDefinition left_leg_up = left_leg.addOrReplaceChild("left_leg_up", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition left_leg_down = left_leg.addOrReplaceChild("left_leg_down", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition right_leg = legs.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(2.0F, 0.0F, 0.0F));
-
-		PartDefinition right_leg_up = right_leg.addOrReplaceChild("right_leg_up", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition right_leg_down = right_leg.addOrReplaceChild("right_leg_down", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition cape_r1 = partdefinition.getChild("body").addOrReplaceChild("cape_r1", CubeListBuilder.create().texOffs(0, 62).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 10.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -1.0F, 4.0F, 0.2618F, 0.0F, 0.0F));
 
 		PartDefinition add = partdefinition.addOrReplaceChild("add", CubeListBuilder.create(), PartPose.offset(0.0F, 11.0F, 1.55F));
 

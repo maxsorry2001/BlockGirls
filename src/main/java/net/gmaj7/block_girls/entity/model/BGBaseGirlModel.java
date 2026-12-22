@@ -70,6 +70,10 @@ public class BGBaseGirlModel<T extends BGRenderState> extends EntityModel<T> imp
 	}
 
 	public static LayerDefinition createBodyLayer() {
+		return LayerDefinition.create(getDefaultDefinition(), 128, 128);
+	}
+
+	protected static MeshDefinition getDefaultDefinition(){
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
@@ -118,7 +122,7 @@ public class BGBaseGirlModel<T extends BGRenderState> extends EntityModel<T> imp
 		PartDefinition right_leg_down = right_leg.addOrReplaceChild("right_leg_down", CubeListBuilder.create().texOffs(44, 16).addBox(-5.5F, 7.0F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
 				.texOffs(68, 16).addBox(-5.5F, 7.0F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		return LayerDefinition.create(meshdefinition, 128, 128);
+		return meshdefinition;
 	}
 
 	@Override

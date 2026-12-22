@@ -34,7 +34,7 @@ public class BlockGirlsClient {
     @SubscribeEvent
     public static void registerEntityLayers(EntityRenderersEvent.RegisterLayerDefinitions event){
         event.registerLayerDefinition(BGBaseGirlModel.LAYER_LOCATION, BGBaseGirlModel::createBodyLayer);
-        event.registerLayerDefinition(GrassBlockClothingModel.GRASS_BLOCK_CLOTHING, GrassBlockClothingModel::createLayer);
-        event.registerLayerDefinition(FletchingTableClothingModel.FLETCHING_TABLE_CLOTHING, FletchingTableClothingModel::createLayer);
+        event.registerLayerDefinition(GrassBlockClothingModel.GRASS_BLOCK_CLOTHING, GrassBlockClothingModel::createBodyLayer);
+        event.registerLayerDefinition(FletchingTableClothingModel.FLETCHING_TABLE_CLOTHING, FletchingTableClothingModel::createBodyLayer);
     }
 }
