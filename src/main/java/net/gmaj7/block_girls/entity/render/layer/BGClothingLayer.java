@@ -9,18 +9,18 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class BGClothingLayer<T extends AbstractBgClothingModel> extends RenderLayer<BGRenderState, BGBaseGirlModel> {
+public class BGClothingLayer<S extends BGRenderState, T extends AbstractBgClothingModel<S>> extends RenderLayer<S, BGBaseGirlModel<S>> {
     private final T clothingModel;
     private final Identifier texture;
 
-    public BGClothingLayer(RenderLayerParent<BGRenderState, BGBaseGirlModel> renderer, T clothingModel, Identifier texture) {
+    public BGClothingLayer(RenderLayerParent<S, BGBaseGirlModel<S>> renderer, T clothingModel, Identifier texture) {
         super(renderer);
         this.clothingModel = clothingModel;
         this.texture = texture;
     }
 
     @Override
-    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, BGRenderState state, float yRot, float xRot) {
+    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, float yRot, float xRot) {
         if (state.isInvisible) {
             return;
         }

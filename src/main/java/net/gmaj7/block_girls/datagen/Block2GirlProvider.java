@@ -1,6 +1,5 @@
 package net.gmaj7.block_girls.datagen;
 
-import com.mojang.serialization.Codec;
 import net.gmaj7.block_girls.BlockGirls;
 import net.gmaj7.block_girls.entity.BGEntities;
 import net.gmaj7.block_girls.init.Block2GirlData;
@@ -28,7 +27,7 @@ public class Block2GirlProvider extends JsonCodecProvider<Block2GirlData> {
 
     @Override
     protected void gather() {
-        register(Blocks.FLETCHING_TABLE, BGEntities.FLETCHING_TALE.get());
+        register(Blocks.FLETCHING_TABLE, BGEntities.FLETCHING_TABLE.get());
     }
 
     private void register(Block block, EntityType<?> entityType){

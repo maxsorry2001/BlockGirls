@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 import net.neoforged.neoforge.client.entity.animation.json.AnimationHolder;
 
-public class BGBaseGirlModel extends EntityModel<BGRenderState> implements ArmedModel<BGRenderState>, HeadedModel {
+public class BGBaseGirlModel<T extends BGRenderState> extends EntityModel<T> implements ArmedModel<BGRenderState>, HeadedModel {
 	public static final AnimationHolder IDLE = Model.getAnimation(Identifier.fromNamespaceAndPath(BlockGirls.MODID, "idle"));
 	public static final AnimationHolder WALK = Model.getAnimation(Identifier.fromNamespaceAndPath(BlockGirls.MODID, "walk"));
 

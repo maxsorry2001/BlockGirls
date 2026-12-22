@@ -1,15 +1,16 @@
 package net.gmaj7.block_girls.entity.model;
 
 import net.gmaj7.block_girls.BlockGirls;
+import net.gmaj7.block_girls.entity.renderState.BGRenderState;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.Identifier;
 
-public class GrassBlockClothingModel extends AbstractBgClothingModel{
-    public GrassBlockClothingModel(ModelPart root, String uniqueSpace) {
-        super(root, uniqueSpace);
+public class GrassBlockClothingModel extends AbstractBgClothingModel<BGRenderState>{
+    public GrassBlockClothingModel(ModelPart root) {
+        super(root, "grass_block");
     }
 
     public static final ModelLayerLocation GRASS_BLOCK_CLOTHING =
@@ -18,17 +19,17 @@ public class GrassBlockClothingModel extends AbstractBgClothingModel{
 
     public static LayerDefinition createLayer(){
         MeshDefinition meshDefinition = new MeshDefinition();
-        PartDefinition root = meshDefinition.getRoot();
+        PartDefinition partDefinition = meshDefinition.getRoot();
 
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0F, -4.0F, 0.0F));
+        PartDefinition head = partDefinition.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0F, -4.0F, 0.0F));
 
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(38, 63).addBox(-1.5F, -6.6259F, -1.0747F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
+        PartDefinition body = partDefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(38, 63).addBox(-1.5F, -6.6259F, -1.0747F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 32).addBox(-4.0F, -4.6259F, -1.5747F, 8.0F, 11.0F, 4.0F, new CubeDeformation(-0.3F))
                 .texOffs(0, 47).addBox(-4.0F, -4.6259F, -1.5747F, 8.0F, 11.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 4.6259F, -0.4253F));
 
         PartDefinition breast_r1 = body.addOrReplaceChild("breast_r1", CubeListBuilder.create(), PartPose.offsetAndRotation(-1.0F, 0.3741F, -0.5747F, 1.0472F, 0.0F, 0.0F));
 
-        PartDefinition arms = root.addOrReplaceChild("arms", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition arms = partDefinition.addOrReplaceChild("arms", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
         PartDefinition right_arm = arms.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0F, 0.0F, 0.0F));
 
@@ -42,7 +43,7 @@ public class GrassBlockClothingModel extends AbstractBgClothingModel{
 
         PartDefinition left_down = left_arm.addOrReplaceChild("left_down", CubeListBuilder.create(), PartPose.offset(0.0F, 6.0F, 0.0F));
 
-        PartDefinition legs = root.addOrReplaceChild("legs", CubeListBuilder.create(), PartPose.offset(0.0F, 11.0F, 0.0F));
+        PartDefinition legs = partDefinition.addOrReplaceChild("legs", CubeListBuilder.create(), PartPose.offset(0.0F, 11.0F, 0.0F));
 
         PartDefinition left_leg = legs.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(-2.0F, 0.0F, 0.0F));
 

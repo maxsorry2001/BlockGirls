@@ -4,21 +4,30 @@ package net.gmaj7.block_girls.entity.model;// Made with Blockbench 5.2.1
 
 
 import net.gmaj7.block_girls.BlockGirls;
+import net.gmaj7.block_girls.entity.renderState.BGRenderState;
+import net.gmaj7.block_girls.entity.renderState.FletchintTableRenderState;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.client.entity.animation.json.AnimationHolder;
 
-public class FletchingTableClothingModel extends AbstractBgClothingModel {
+public class FletchingTableClothingModel extends AbstractBgClothingModel<FletchintTableRenderState> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation FLETCHING_TABLE_CLOTHING = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BlockGirls.MODID, "fletching_table_clothing"), "main");
+	public static final AnimationHolder ATTACK_1 = Model.getAnimation(Identifier.fromNamespaceAndPath(BlockGirls.MODID, "fletching_table/attack_1"));
+
+	private final KeyframeAnimation attack_1;
 
 	private final ModelPart add;
 
 	public FletchingTableClothingModel(ModelPart root, String uniqueSpace) {
 		super(root, uniqueSpace);
 		this.add = root.getChild("add");
+		this.attack_1 = ATTACK_1.get().bake(root);
 	}
 
 	public static LayerDefinition createLayer() {
@@ -73,4 +82,9 @@ public class FletchingTableClothingModel extends AbstractBgClothingModel {
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
 
+	@Override
+	public void setupAnim(FletchintTableRenderState state) {
+		super.setupAnim(state);
+		attack_1.apply(state.attackAnimationState, state.ageInTicks);
+	}
 }

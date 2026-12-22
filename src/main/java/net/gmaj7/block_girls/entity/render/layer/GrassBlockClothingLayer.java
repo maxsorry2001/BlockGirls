@@ -6,8 +6,8 @@ import net.gmaj7.block_girls.entity.renderState.BGRenderState;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.resources.Identifier;
 
-public class GrassBlockClothingLayer extends BGClothingLayer<GrassBlockClothingModel>{
-    public GrassBlockClothingLayer(RenderLayerParent<BGRenderState, BGBaseGirlModel> renderer, GrassBlockClothingModel clothingModel, Identifier texture) {
+public class GrassBlockClothingLayer extends BGClothingLayer<BGRenderState, GrassBlockClothingModel>{
+    public GrassBlockClothingLayer(RenderLayerParent<BGRenderState, BGBaseGirlModel<BGRenderState>> renderer, GrassBlockClothingModel clothingModel, Identifier texture) {
         super(renderer, clothingModel, texture);
     }
 }

@@ -1,28 +1,27 @@
 package net.gmaj7.block_girls.entity.custom;
 
 import net.gmaj7.block_girls.entity.BGEntities;
+import net.gmaj7.block_girls.init.packets.FletchingTableAttackAnimationPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
-import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public class FletchingTable extends AbstractFightableBlockGirl implements RangedAttackMob {
+    public final AnimationState attackAnimationState = new AnimationState();
 
     public FletchingTable(EntityType<FletchingTable> type, Level level) {
         super(type, level);
@@ -33,7 +32,7 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
     }
 
     public FletchingTable(Level level, LivingEntity master, double x, double y, double z){
-        super(BGEntities.FLETCHING_TALE.get(), level);
+        super(BGEntities.FLETCHING_TABLE.get(), level);
         this.setOwner(master);
         this.teleportRelative(x, y, z);
     }
@@ -63,7 +62,7 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
                     arrow, serverLevel, new ItemStack(Items.ARROW), xd, yd + distanceToTarget * 0.2F, zd, 1.6F, 0
             );
         }
-
+        PacketDistributor.sendToAllPlayers(new FletchingTableAttackAnimationPacket(this.getId()));
         this.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
     }
 

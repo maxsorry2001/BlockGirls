@@ -36,7 +36,7 @@ public class BGEntities {
                     .sized(0.9F, 1.98F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "dirt_path_girl"))));
 
-    public static final Supplier<EntityType<FletchingTable>> FLETCHING_TALE =
+    public static final Supplier<EntityType<FletchingTable>> FLETCHING_TABLE =
             ENTITY_TYPES.register("fletching_tale_girl", () -> EntityType.Builder.<FletchingTable>of(FletchingTable::new, MobCategory.MISC)
                     .sized(0.9F, 1.98F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BlockGirls.MODID, "fletching_tale_girl"))));

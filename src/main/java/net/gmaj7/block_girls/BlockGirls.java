@@ -70,7 +70,7 @@ public class BlockGirls {
             event.put(BGEntities.GRASS_BLOCK.get(), GrassBlock.createAttributes().build());
             event.put(BGEntities.DIRT_PATH.get(), DirtPath.createAttributes().build());
             event.put(BGEntities.FARMLAND.get(), Farmland.createAttributes().build());
-            event.put(BGEntities.FLETCHING_TALE.get(), FletchingTable.createAttributes().build());
+            event.put(BGEntities.FLETCHING_TABLE.get(), FletchingTable.createAttributes().build());
         }
     }
 }
