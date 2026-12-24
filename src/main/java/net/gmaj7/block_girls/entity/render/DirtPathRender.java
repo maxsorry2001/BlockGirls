@@ -1,7 +1,7 @@
 package net.gmaj7.block_girls.entity.render;
 
 import net.gmaj7.block_girls.BlockGirls;
-import net.gmaj7.block_girls.entity.custom.DirtPath;
+import net.gmaj7.block_girls.entity.custom.customGirls.DirtPath;
 import net.gmaj7.block_girls.entity.model.BGBaseGirlModel;
 import net.gmaj7.block_girls.entity.renderState.BGRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

@@ -1,7 +1,7 @@
 package net.gmaj7.block_girls.init.packets;
 
 import net.gmaj7.block_girls.BlockGirls;
-import net.gmaj7.block_girls.entity.custom.FletchingTable;
+import net.gmaj7.block_girls.entity.custom.customGirls.FletchingTable;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

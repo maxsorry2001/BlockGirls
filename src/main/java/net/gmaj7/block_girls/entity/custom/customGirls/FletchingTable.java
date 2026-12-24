@@ -1,6 +1,8 @@
-package net.gmaj7.block_girls.entity.custom;
+package net.gmaj7.block_girls.entity.custom.customGirls;
 
 import net.gmaj7.block_girls.entity.BGEntities;
+import net.gmaj7.block_girls.entity.custom.customGirls.customGoal.GirlRangedAttackGoal;
+import net.gmaj7.block_girls.entity.custom.normalEtities.GirlArrow;
 import net.gmaj7.block_girls.init.packets.FletchingTableAttackAnimationPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -9,12 +11,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -47,7 +47,7 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.0, 20, 12F));
+        this.goalSelector.addGoal(5, new GirlRangedAttackGoal(this, 1.0, 20, 12F));
     }
 
     @Override
@@ -67,6 +67,6 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
     }
 
     protected AbstractArrow getArrow() {
-        return new Arrow(level(), this, new ItemStack(Items.ARROW), null);
+        return new GirlArrow(level(), this, new ItemStack(Items.ARROW), null);
     }
 }

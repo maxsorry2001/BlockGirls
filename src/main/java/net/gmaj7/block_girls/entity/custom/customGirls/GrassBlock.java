@@ -1,4 +1,4 @@
-package net.gmaj7.block_girls.entity.custom;
+package net.gmaj7.block_girls.entity.custom.customGirls;
 
 import net.gmaj7.block_girls.init.ResourceKeys;
 import net.minecraft.server.level.ServerLevel;

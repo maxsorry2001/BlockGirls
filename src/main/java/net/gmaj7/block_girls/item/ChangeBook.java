@@ -1,6 +1,6 @@
 package net.gmaj7.block_girls.item;
 
-import net.gmaj7.block_girls.entity.custom.AbstractBlockGirl;
+import net.gmaj7.block_girls.entity.custom.customGirls.AbstractBlockGirl;
 import net.gmaj7.block_girls.init.Block2GirlDataLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;

@@ -1,4 +1,4 @@
-package net.gmaj7.block_girls.entity.custom;
+package net.gmaj7.block_girls.entity.custom.customGirls;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;

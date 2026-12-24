@@ -29,6 +29,7 @@ public class BlockGirlsClient {
         EntityRenderers.register(BGEntities.DIRT_PATH.get(), DirtPathRender::new);
         EntityRenderers.register(BGEntities.FARMLAND.get(), FarmlandRender::new);
         EntityRenderers.register(BGEntities.FLETCHING_TABLE.get(), FletchingTableRender::new);
+        EntityRenderers.register(BGEntities.GIRL_ARROW.get(), GirlArrowRender::new);
     }
 
     @SubscribeEvent

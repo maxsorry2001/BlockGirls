@@ -1,7 +1,7 @@
 package net.gmaj7.block_girls.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.gmaj7.block_girls.entity.custom.AbstractBlockGirl;
+import net.gmaj7.block_girls.entity.custom.customGirls.AbstractBlockGirl;
 import net.gmaj7.block_girls.entity.model.BGBaseGirlModel;
 import net.gmaj7.block_girls.entity.renderState.BGRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;

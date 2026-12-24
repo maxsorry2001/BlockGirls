@@ -2,7 +2,7 @@ package net.gmaj7.block_girls.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.gmaj7.block_girls.BlockGirls;
-import net.gmaj7.block_girls.entity.custom.FletchingTable;
+import net.gmaj7.block_girls.entity.custom.customGirls.FletchingTable;
 import net.gmaj7.block_girls.entity.model.FletchingTableClothingModel;
 import net.gmaj7.block_girls.entity.renderState.FletchintTableRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;

@@ -2,7 +2,7 @@ package net.gmaj7.block_girls;
 
 import com.mojang.logging.LogUtils;
 import net.gmaj7.block_girls.entity.BGEntities;
-import net.gmaj7.block_girls.entity.custom.*;
+import net.gmaj7.block_girls.entity.custom.customGirls.*;
 import net.gmaj7.block_girls.item.BGItems;
 import net.gmaj7.block_girls.item.BGTabs;
 import net.neoforged.bus.api.IEventBus;
