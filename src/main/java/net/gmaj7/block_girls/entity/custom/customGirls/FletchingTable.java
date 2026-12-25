@@ -3,9 +3,14 @@ package net.gmaj7.block_girls.entity.custom.customGirls;
 import net.gmaj7.block_girls.entity.BGEntities;
 import net.gmaj7.block_girls.entity.custom.customGirls.customGoal.GirlRangedAttackGoal;
 import net.gmaj7.block_girls.entity.custom.normalEtities.GirlArrow;
+import net.gmaj7.block_girls.gui.menu.FletchingTableMenu;
 import net.gmaj7.block_girls.init.packets.FletchingTableAttackAnimationPacket;
+import net.gmaj7.block_girls.item.BGItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,15 +18,23 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jspecify.annotations.Nullable;
 
-public class FletchingTable extends AbstractFightableBlockGirl implements RangedAttackMob {
+public class FletchingTable extends AbstractFightableBlockGirl implements RangedAttackMob, MenuProvider {
     public final AnimationState attackAnimationState = new AnimationState();
+    protected boolean firedArrow;
 
     public FletchingTable(EntityType<FletchingTable> type, Level level) {
         super(type, level);
@@ -51,6 +64,18 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
     }
 
     @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putBoolean("fired_arrow_level", firedArrow);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.firedArrow = input.getBooleanOr("fired_arrow_level", false);
+    }
+
+    @Override
     public void performRangedAttack(LivingEntity target, float power) {
         AbstractArrow arrow = this.getArrow();
         double xd = target.getX() - this.getX();
@@ -66,7 +91,34 @@ public class FletchingTable extends AbstractFightableBlockGirl implements Ranged
         this.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
     }
 
+    public void changeFiredArrow(){
+        this.firedArrow = !this.firedArrow;
+    }
+
+    public void setFiredArrow(boolean firedArrowLevel) {
+        this.firedArrow = firedArrowLevel;
+    }
+
+    public boolean getFiredArrow(){
+        return this.firedArrow;
+    }
+
     protected AbstractArrow getArrow() {
-        return new GirlArrow(level(), this, new ItemStack(Items.ARROW), null);
+        return new GirlArrow(level(), this, new ItemStack(Items.ARROW), firedArrow);
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
+        if(player.getItemInHand(hand).is(BGItems.CHANGE_BOOK)) {
+            if(player.level().isClientSide()) return InteractionResult.CONSUME;
+            player.openMenu(this, buf -> buf.writeInt(this.getId()));
+            return InteractionResult.SUCCESS;
+        }
+        return super.interact(player, hand, location);
+    }
+
+    @Override
+    public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+        return new FletchingTableMenu(containerId, inventory, getId());
     }
 }

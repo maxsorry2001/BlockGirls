@@ -3,6 +3,7 @@ package net.gmaj7.block_girls;
 import com.mojang.logging.LogUtils;
 import net.gmaj7.block_girls.entity.BGEntities;
 import net.gmaj7.block_girls.entity.custom.customGirls.*;
+import net.gmaj7.block_girls.gui.BGMenuTypes;
 import net.gmaj7.block_girls.item.BGItems;
 import net.gmaj7.block_girls.item.BGTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -39,6 +40,7 @@ public class BlockGirls {
         BGItems.ITEM.register(modEventBus);
         BGEntities.register(modEventBus);
         BGTabs.MOE_CREATIVE_TABS.register(modEventBus);
+        BGMenuTypes.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

@@ -1,7 +1,11 @@
 package net.gmaj7.block_girls.entity.custom.customGirls;
 
 import net.gmaj7.block_girls.entity.custom.customGirls.customGoal.FollowMasterGoal;
+import net.gmaj7.block_girls.entity.custom.customGirls.customGoal.GirlOrderedToStayGoal;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
@@ -21,9 +25,17 @@ public abstract class AbstractBlockGirl extends PathfinderMob implements Ownable
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState uniqueAnimationState = new AnimationState();
     protected int idleAnimationTimeOut = 0;
+    protected boolean isOrderToStay;
+    protected static final EntityDataAccessor<Boolean> STAY_DATA = SynchedEntityData.defineId(AbstractBlockGirl.class, EntityDataSerializers.BOOLEAN);
 
     protected AbstractBlockGirl(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+        entityData.define(STAY_DATA, false);
     }
 
     @Override
@@ -31,8 +43,7 @@ public abstract class AbstractBlockGirl extends PathfinderMob implements Ownable
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(1, new PanicGoal(this, 1.5));
 
-        // 待命（实现待命功能后再加）
-        // this.goalSelector.addGoal(2, new SitWhenOrderedToStayGoal(this));
+        this.goalSelector.addGoal(2, new GirlOrderedToStayGoal(this));
 
         this.goalSelector.addGoal(6, new FollowMasterGoal(this, 1.0F, 10.0F, 2.0F));
         this.goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 1.0));
@@ -72,12 +83,15 @@ public abstract class AbstractBlockGirl extends PathfinderMob implements Ownable
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         EntityReference.store(this.owner, output, "Owner");
+        output.putBoolean("is_stay", isOrderToStay);
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.owner = EntityReference.readWithOldOwnerConversion(input, "Owner", this.level());
+        this.isOrderToStay = input.getBooleanOr("is_stay", false);
+        this.entityData.set(STAY_DATA, isOrderToStay);
     }
 
     @Override
@@ -87,6 +101,10 @@ public abstract class AbstractBlockGirl extends PathfinderMob implements Ownable
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if(player.isShiftKeyDown()){
+            changeOrderToStay();
+            return InteractionResult.SUCCESS;
+        }
         uniqueAnimationState.start(tickCount);
         this.lookAt(player, 10, 10);
         for (WrappedGoal goal : this.goalSelector.getAvailableGoals()){
@@ -97,7 +115,15 @@ public abstract class AbstractBlockGirl extends PathfinderMob implements Ownable
     }
 
     public boolean isOrderedToStay() {
-        return false;
+        return isOrderToStay;
+    }
+
+    public void setOrderToStay(boolean orderToStay) {
+        isOrderToStay = orderToStay;
+    }
+
+    public void changeOrderToStay(){
+        isOrderToStay = !isOrderToStay;
     }
 
     public boolean unableToMoveToOwner() {
@@ -150,5 +176,13 @@ public abstract class AbstractBlockGirl extends PathfinderMob implements Ownable
         if (blockStateBelow.getBlock() instanceof LeavesBlock) return false;
         BlockPos delta = pos.subtract(this.blockPosition());
         return this.level().noCollision(this, this.getBoundingBox().move(delta));
+    }
+
+    public void setInStayPose(boolean flag) {
+        entityData.set(STAY_DATA, flag);
+    }
+
+    public boolean getInStayPose(){
+        return entityData.get(STAY_DATA);
     }
 }

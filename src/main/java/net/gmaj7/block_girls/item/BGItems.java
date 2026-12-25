@@ -1,6 +1,7 @@
 package net.gmaj7.block_girls.item;
 
 import net.gmaj7.block_girls.BlockGirls;
+import net.gmaj7.block_girls.item.customItem.ChangeBook;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;

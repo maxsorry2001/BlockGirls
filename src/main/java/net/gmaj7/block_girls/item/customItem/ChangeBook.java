@@ -1,4 +1,4 @@
-package net.gmaj7.block_girls.item;
+package net.gmaj7.block_girls.item.customItem;
 
 import net.gmaj7.block_girls.entity.custom.customGirls.AbstractBlockGirl;
 import net.gmaj7.block_girls.init.Block2GirlDataLoader;
